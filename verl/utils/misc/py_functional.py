@@ -362,8 +362,8 @@ def list_of_dict_to_dict_of_list(list_of_dict: list[dict]):
     keys = list_of_dict[0].keys()
     output = {key: [] for key in keys}
     for data in list_of_dict:
+        assert data.keys() == output.keys(), f"Keys {set(data.keys())} do not match the keys of the first dictionary."
         for key, item in data.items():
-            assert key in output, f"Key '{key}' is not present in the keys of the first dictionary in the list."
             output[key].append(item)
     return output
 
